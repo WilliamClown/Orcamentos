@@ -2,6 +2,12 @@
 
 Projeto Orçamento com uma **equipe fixa de desenvolvimento** baseada em [agency-agents](https://github.com/msitarzewski/agency-agents) e memória de decisões via [ai-memory](https://github.com/akitaonrails/ai-memory).
 
+A página web da equipe fica em [`web/`](web/):
+
+```bash
+cd web && npm install && npm run dev
+```
+
 O texto de divulgação sobre os oito papéis continua em [texto-agentes-ia.md](texto-agentes-ia.md).
 
 ## Equipe
