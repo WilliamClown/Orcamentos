@@ -1,0 +1,6 @@
+# Escopo do projeto para ai-memory (https://github.com/akitaonrails/ai-memory)
+# Ajuste workspace/project se o servidor multi-usuário usar outros nomes.
+
+[project]
+workspace = "orcamento"
+project = "orcamento"

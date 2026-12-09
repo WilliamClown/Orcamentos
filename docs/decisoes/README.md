@@ -1,0 +1,11 @@
+# Decisões do Orçamento
+
+Registro leve para quando o ai-memory ainda não estiver ativo, ou para espelhar decisões importantes no git.
+
+Cada arquivo: contexto, decisão, consequências.
+
+## Índice
+
+| Arquivo | Tema |
+| --- | --- |
+| `0001-equipe-e-qualidade.md` | Equipe de personas e regras de teste/revisão |

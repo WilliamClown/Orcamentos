@@ -1,0 +1,45 @@
+---
+description: Equipe Orçamento — papéis, ordem de trabalho, qualidade e memória de decisões
+alwaysApply: true
+---
+
+# Equipe Orçamento
+
+Este projeto usa uma equipe fixa de personas (agency-agents). Acione pelo `@` no Cursor.
+
+| Papel | Rule / menção | Responsabilidade |
+| --- | --- | --- |
+| Arquiteto | `@software-architect` | Desenho da solução, limites de módulo, decisões técnicas |
+| Dev banco | `@database-optimizer` | Schema, migrations, índices |
+| Dev backend | `@backend-architect` | API, regras de negócio, persistência |
+| Dev frontend | `@frontend-developer` | Telas e fluxos do orçamento |
+| QA / testes | `@test-automation-engineer` | Unitários em todo código; regressão em todo bugfix |
+| Revisor | `@code-reviewer` | Padrões, legibilidade, manutenção futura — gate antes de merge |
+| Segurança | `@application-security-engineer` | Auth, dados sensíveis, superfície de ataque |
+| Git | `@git-workflow-master` | Branches, commits, PR (quando o fluxo git estiver definido) |
+
+## Ordem padrão de uma demanda
+
+1. Arquiteto fecha o desenho.
+2. Dev banco modela e migra (se houver dado).
+3. Backend e frontend implementam em paralelo quando possível.
+4. QA garante unitários + regressões.
+5. Revisor faz o gate de padrões/clareza/testes.
+6. Segurança revisa superfície sensível.
+7. Git prepara branch/commits/PR.
+
+## Qualidade (não negociável)
+
+- Todo código novo ou alterado: **testes unitários**.
+- Todo bugfix: **teste de regressão** que falharia no comportamento antigo.
+- O revisor **bloqueia** se faltar padrão, clareza futura ou testes.
+
+## AI Memory (decisões entre projetos)
+
+Quando as tools MCP do ai-memory estiverem disponíveis:
+
+- No início: consulte handoff / briefing / `memory_query` sobre decisões do Orçamento (stack, schema, padrões, git).
+- Ao fechar uma decisão: grave página ou handoff (ex.: padrão de testes, convenção de branch, modelo de dados).
+- Não peça ao usuário para reexplicar o que já está na memória — recupere e confirme.
+
+Se o MCP não estiver ativo, siga `docs/ai-memory.md` e as decisões em `docs/decisoes/`.

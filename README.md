@@ -1,20 +1,47 @@
-# Texto: oito agentes de IA
+# Orçamento — equipe de agentes
 
-Texto em português, com a conta de tempo economizado e demandas entregues por uma pessoa que conduz oito agentes:
+Projeto Orçamento com uma **equipe fixa de desenvolvimento** baseada em [agency-agents](https://github.com/msitarzewski/agency-agents) e memória de decisões via [ai-memory](https://github.com/akitaonrails/ai-memory).
 
-arquiteto, dev banco, dev backend, dev frontend, QA, revisor de código, segurança e git.
+O texto de divulgação sobre os oito papéis continua em [texto-agentes-ia.md](texto-agentes-ia.md).
 
-O texto pronto para colar está em [texto-agentes-ia.md](texto-agentes-ia.md).
+## Equipe
 
-## Números de referência (um mês)
+| Papel | Menção no Cursor |
+| --- | --- |
+| Arquiteto | `@software-architect` |
+| Dev banco | `@database-optimizer` |
+| Dev backend | `@backend-architect` |
+| Dev frontend | `@frontend-developer` |
+| QA / testes | `@test-automation-engineer` |
+| Revisor de código | `@code-reviewer` |
+| Segurança | `@application-security-engineer` |
+| Git | `@git-workflow-master` |
 
-- 8 demandas entregues com os agentes
-- 3 demandas no mesmo mês, fazendo os oito papéis sozinho
-- 32 horas economizadas por demanda (de 48 horas para 16)
-- 256 horas economizadas no mês, o equivalente a 32 dias de trabalho
+Rules em `.cursor/rules/`. A rule `orcamento-equipe` aplica sempre papéis, ordem e qualidade.
 
-A conta e o jeito de trocar esses números por um total real de chamados estão no próprio texto.
+## Qualidade
+
+- Todo código: **testes unitários**
+- Todo bugfix: **teste de regressão**
+- Revisor bloqueia se faltar padrão, clareza futura ou testes
 
 ## Como usar
 
-Abra `texto-agentes-ia.md` e copie a versão principal, a versão curta ou a frase única. Não há servidor nem instalação.
+1. Abra o projeto no Cursor.
+2. Siga o runbook: [docs/equipe-orcamento.md](docs/equipe-orcamento.md).
+3. Instale o ai-memory na sua máquina: [docs/ai-memory.md](docs/ai-memory.md).
+4. Decisões espelhadas no repo: [docs/decisoes/](docs/decisoes/).
+
+Exemplo:
+
+```
+@software-architect Desenhe o cadastro de categorias do Orçamento.
+```
+
+## Git
+
+O fluxo remoto ainda pode estar em definição. Use `@git-workflow-master` para branching, commits e PR quando for a hora.
+
+## Origem das personas
+
+Instaladas a partir do agency-agents (`install.sh --tool cursor`) e ajustadas para o Orçamento (QA, revisor e git).
