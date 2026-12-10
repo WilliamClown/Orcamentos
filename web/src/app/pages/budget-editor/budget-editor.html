@@ -1,0 +1,201 @@
+@if (budget(); as current) {
+  <section class="page">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Edição</p>
+        <h1>Montar orçamento</h1>
+      </div>
+      <div class="head-actions">
+        <a class="btn ghost" routerLink="/">Voltar</a>
+        <button type="button" class="btn ghost" (click)="save()">
+          {{ savedFlash() ? 'Salvo' : 'Salvar' }}
+        </button>
+        <button type="button" class="btn primary" (click)="saveAndPreview()">
+          Salvar e ver
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <form class="panel" (ngSubmit)="save()">
+        <label>
+          Título
+          <input
+            [ngModel]="current.title"
+            (ngModelChange)="patch('title', $event)"
+            name="title"
+            required
+          />
+        </label>
+        <div class="grid-2">
+          <label>
+            Cliente
+            <input
+              [ngModel]="current.clientName"
+              (ngModelChange)="patch('clientName', $event)"
+              name="clientName"
+              placeholder="Nome do cliente"
+            />
+          </label>
+          <label>
+            Telefone
+            <input
+              [ngModel]="current.clientPhone"
+              (ngModelChange)="patch('clientPhone', $event)"
+              name="clientPhone"
+              placeholder="(11) 90000-0000"
+            />
+          </label>
+        </div>
+        <label>
+          Endereço da obra
+          <input
+            [ngModel]="current.clientAddress"
+            (ngModelChange)="patch('clientAddress', $event)"
+            name="clientAddress"
+            placeholder="Rua, número, bairro"
+          />
+        </label>
+        <label>
+          Observações
+          <textarea
+            [ngModel]="current.notes"
+            (ngModelChange)="patch('notes', $event)"
+            name="notes"
+            rows="3"
+            placeholder="Prazo, condições de pagamento, exclusões…"
+          ></textarea>
+        </label>
+      </form>
+
+      <aside class="panel totals">
+        <h2>Resumo</h2>
+        <dl>
+          <div>
+            <dt>Mão de obra</dt>
+            <dd>{{ totals().labor | brlCurrency }}</dd>
+          </div>
+          <div>
+            <dt>Produtos</dt>
+            <dd>{{ totals().products | brlCurrency }}</dd>
+          </div>
+          <div class="grand">
+            <dt>Total</dt>
+            <dd>{{ totals().grand | brlCurrency }}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Itens</h2>
+        <div class="head-actions">
+          <button type="button" class="btn ghost" (click)="addBlank('labor')">
+            + Mão de obra
+          </button>
+          <button type="button" class="btn ghost" (click)="addBlank('product')">
+            + Produto
+          </button>
+        </div>
+      </div>
+
+      @if (current.lines.length === 0) {
+        <p class="hint">Adicione um item em branco ou escolha no catálogo abaixo.</p>
+      } @else {
+        <div class="lines">
+          @for (line of current.lines; track line.id) {
+            <div class="line">
+              <select
+                [ngModel]="line.kind"
+                (ngModelChange)="updateLine(line.id, { kind: $event })"
+                [name]="'kind-' + line.id"
+              >
+                <option value="labor">Mão de obra</option>
+                <option value="product">Produto</option>
+              </select>
+              <input
+                class="grow"
+                [ngModel]="line.description"
+                (ngModelChange)="updateLine(line.id, { description: $event })"
+                [name]="'desc-' + line.id"
+                placeholder="Descrição"
+              />
+              <select
+                [ngModel]="line.unit"
+                (ngModelChange)="updateLine(line.id, { unit: $event })"
+                [name]="'unit-' + line.id"
+              >
+                @for (unit of units; track unit) {
+                  <option [value]="unit">{{ unit }}</option>
+                }
+              </select>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                [ngModel]="line.quantity"
+                (ngModelChange)="updateLine(line.id, { quantity: +$event })"
+                [name]="'qty-' + line.id"
+                aria-label="Quantidade"
+              />
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                [ngModel]="line.unitPrice"
+                (ngModelChange)="updateLine(line.id, { unitPrice: +$event })"
+                [name]="'price-' + line.id"
+                aria-label="Preço unitário"
+              />
+              <strong class="amount">{{ lineAmount(line) | brlCurrency }}</strong>
+              <button
+                type="button"
+                class="link danger"
+                (click)="removeLine(line.id)"
+                aria-label="Remover item"
+              >
+                Remover
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="catalog">
+      <div>
+        <h2>Catálogo — mão de obra</h2>
+        <ul>
+          @for (item of laborCatalog; track item.id) {
+            <li>
+              <div>
+                <strong>{{ item.name }}</strong>
+                <p>{{ item.description }} · {{ item.unitPrice | brlCurrency }}/{{ item.unit }}</p>
+              </div>
+              <button type="button" class="btn ghost" (click)="addFromCatalog(item)">
+                Adicionar
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h2>Catálogo — produtos</h2>
+        <ul>
+          @for (item of productCatalog; track item.id) {
+            <li>
+              <div>
+                <strong>{{ item.name }}</strong>
+                <p>{{ item.description }} · {{ item.unitPrice | brlCurrency }}/{{ item.unit }}</p>
+              </div>
+              <button type="button" class="btn ghost" (click)="addFromCatalog(item)">
+                Adicionar
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  </section>
+}

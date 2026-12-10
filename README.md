@@ -1,53 +1,39 @@
-# Orçamento — equipe de agentes
+# Orçamento
 
-Projeto Orçamento com uma **equipe fixa de desenvolvimento** baseada em [agency-agents](https://github.com/msitarzewski/agency-agents) e memória de decisões via [ai-memory](https://github.com/akitaonrails/ai-memory).
+App Angular para gerar **orçamentos de mão de obra** (ex.: pedreiro) e **produtos/materiais**.
 
-A página web da equipe fica em [`web/`](web/):
+Equipe de agentes (Cursor rules) em [`.cursor/rules/`](.cursor/rules/). Texto de divulgação: [texto-agentes-ia.md](texto-agentes-ia.md).
+
+## App (`web/`)
 
 ```bash
-cd web && npm install && npm run dev
+cd web
+npm install
+npm start
 ```
 
-O texto de divulgação sobre os oito papéis continua em [texto-agentes-ia.md](texto-agentes-ia.md).
+Abre em `http://127.0.0.1:3847`.
 
-## Equipe
+- Lista de orçamentos
+- Edição com catálogo (mão de obra + produtos)
+- Pré-visualização / impressão PDF
+- Dados salvos no navegador (localStorage)
 
-| Papel | Menção no Cursor |
-| --- | --- |
-| Arquiteto | `@software-architect` |
-| Dev banco | `@database-optimizer` |
-| Dev backend | `@backend-architect` |
-| Dev frontend | `@frontend-developer` |
-| QA / testes | `@test-automation-engineer` |
-| Revisor de código | `@code-reviewer` |
-| Segurança | `@application-security-engineer` |
-| Git | `@git-workflow-master` |
-
-Rules em `.cursor/rules/`. A rule `orcamento-equipe` aplica sempre papéis, ordem e qualidade.
+```bash
+cd web && npm test -- --watch=false
+cd web && npm run build
+```
 
 ## Qualidade
 
-- Todo código: **testes unitários**
-- Todo bugfix: **teste de regressão**
-- Revisor bloqueia se faltar padrão, clareza futura ou testes
+- Todo código: testes unitários
+- Todo bugfix: teste de regressão
+- Runbook da equipe: [docs/equipe-orcamento.md](docs/equipe-orcamento.md)
 
-## Como usar
+## GitHub público
 
-1. Abra o projeto no Cursor.
-2. Siga o runbook: [docs/equipe-orcamento.md](docs/equipe-orcamento.md).
-3. Instale o ai-memory na sua máquina: [docs/ai-memory.md](docs/ai-memory.md).
-4. Decisões espelhadas no repo: [docs/decisoes/](docs/decisoes/).
+Passo a passo para publicar em `WilliamClown`: [docs/github-publico.md](docs/github-publico.md).
 
-Exemplo:
+## AI Memory
 
-```
-@software-architect Desenhe o cadastro de categorias do Orçamento.
-```
-
-## Git
-
-O fluxo remoto ainda pode estar em definição. Use `@git-workflow-master` para branching, commits e PR quando for a hora.
-
-## Origem das personas
-
-Instaladas a partir do agency-agents (`install.sh --tool cursor`) e ajustadas para o Orçamento (QA, revisor e git).
+[docs/ai-memory.md](docs/ai-memory.md)

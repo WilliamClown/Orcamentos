@@ -9,3 +9,4 @@ Cada arquivo: contexto, decisão, consequências.
 | Arquivo | Tema |
 | --- | --- |
 | `0001-equipe-e-qualidade.md` | Equipe de personas e regras de teste/revisão |
+| `0002-angular-app-orcamentos.md` | App Angular: mão de obra + produtos |

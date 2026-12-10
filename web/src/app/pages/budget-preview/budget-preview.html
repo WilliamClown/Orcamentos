@@ -1,0 +1,113 @@
+@if (budget(); as current) {
+  <section class="page">
+    <header class="page-head no-print">
+      <div>
+        <p class="eyebrow">Pré-visualização</p>
+        <h1>{{ current.title }}</h1>
+      </div>
+      <div class="head-actions">
+        <a class="btn ghost" [routerLink]="['/orcamentos', current.id, 'editar']">Editar</a>
+        <button type="button" class="btn primary" (click)="print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <article class="sheet">
+      <header class="sheet-head">
+        <div>
+          <p class="brand">Orçamento</p>
+          <h2>{{ current.title }}</h2>
+        </div>
+        <p class="meta">Atualizado em {{ current.updatedAt | date: 'dd/MM/yyyy' }}</p>
+      </header>
+
+      <section class="client">
+        <h3>Cliente</h3>
+        <p><strong>{{ current.clientName || 'Cliente não informado' }}</strong></p>
+        @if (current.clientPhone) {
+          <p>{{ current.clientPhone }}</p>
+        }
+        @if (current.clientAddress) {
+          <p>{{ current.clientAddress }}</p>
+        }
+      </section>
+
+      @if (laborLines().length) {
+        <section>
+          <h3>Mão de obra</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Unid.</th>
+                <th>Qtd.</th>
+                <th>Unitário</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (line of laborLines(); track line.id) {
+                <tr>
+                  <td>{{ line.description }}</td>
+                  <td>{{ line.unit }}</td>
+                  <td>{{ line.quantity }}</td>
+                  <td>{{ line.unitPrice | brlCurrency }}</td>
+                  <td>{{ amount(line) | brlCurrency }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+
+      @if (productLines().length) {
+        <section>
+          <h3>Produtos</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Unid.</th>
+                <th>Qtd.</th>
+                <th>Unitário</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (line of productLines(); track line.id) {
+                <tr>
+                  <td>{{ line.description }}</td>
+                  <td>{{ line.unit }}</td>
+                  <td>{{ line.quantity }}</td>
+                  <td>{{ line.unitPrice | brlCurrency }}</td>
+                  <td>{{ amount(line) | brlCurrency }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+
+      @if (current.notes) {
+        <section>
+          <h3>Observações</h3>
+          <p class="notes">{{ current.notes }}</p>
+        </section>
+      }
+
+      <footer class="sheet-totals">
+        <div>
+          <span>Mão de obra</span>
+          <strong>{{ totals().labor | brlCurrency }}</strong>
+        </div>
+        <div>
+          <span>Produtos</span>
+          <strong>{{ totals().products | brlCurrency }}</strong>
+        </div>
+        <div class="grand">
+          <span>Total do orçamento</span>
+          <strong>{{ totals().grand | brlCurrency }}</strong>
+        </div>
+      </footer>
+    </article>
+  </section>
+}

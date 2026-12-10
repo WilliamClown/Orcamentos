@@ -1,0 +1,47 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Orçamentos</p>
+      <h1>Seus orçamentos</h1>
+      <p class="lede">
+        Monte propostas de mão de obra e produtos — do pedreiro à lista de materiais.
+      </p>
+    </div>
+    <button type="button" class="btn primary" (click)="create()">Novo orçamento</button>
+  </header>
+
+  @if (budgets().length === 0) {
+    <div class="empty">
+      <h2>Nenhum orçamento ainda</h2>
+      <p>Comece com um modelo vazio e adicione diárias, m² ou materiais do catálogo.</p>
+      <button type="button" class="btn primary" (click)="create()">Criar o primeiro</button>
+    </div>
+  } @else {
+    <ul class="budget-table" role="list">
+      <li class="budget-table__head" aria-hidden="true">
+        <span>Título</span>
+        <span>Cliente</span>
+        <span>Atualizado</span>
+        <span>Total</span>
+        <span></span>
+      </li>
+      @for (budget of budgets(); track budget.id) {
+        <li class="budget-table__row">
+          <a [routerLink]="['/orcamentos', budget.id, 'editar']" class="title-link">
+            {{ budget.title }}
+          </a>
+          <span>{{ budget.clientName || '—' }}</span>
+          <span>{{ budget.updatedAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+          <strong>{{ budget.totals.grand | brlCurrency }}</strong>
+          <span class="actions">
+            <a [routerLink]="['/orcamentos', budget.id, 'editar']">Editar</a>
+            <a [routerLink]="['/orcamentos', budget.id]">Ver</a>
+            <button type="button" class="link danger" (click)="remove(budget.id, budget.title)">
+              Excluir
+            </button>
+          </span>
+        </li>
+      }
+    </ul>
+  }
+</section>

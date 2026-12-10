@@ -1,10 +1,19 @@
-# Orçamento — web
+# Orçamento (Angular)
 
-Página da equipe de agentes do projeto Orçamento.
+Gera orçamentos de **mão de obra** e **produtos**.
 
 ```bash
 npm install
-npm run dev
+npm start          # http://127.0.0.1:3847
+npm test -- --watch=false
+npm run build
 ```
 
-Dev server: `http://127.0.0.1:3847`
+## Fluxo
+
+1. Criar orçamento
+2. Preencher cliente
+3. Adicionar itens do catálogo ou em branco (labor / product)
+4. Salvar e visualizar / imprimir
+
+Dados ficam no `localStorage` do navegador nesta fatia.
