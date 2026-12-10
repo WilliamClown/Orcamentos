@@ -165,9 +165,12 @@
 
     <section class="catalog">
       <div>
-        <h2>Catálogo — mão de obra</h2>
+        <h2>Serviços cadastrados</h2>
+        <p class="hint">
+          Gerencie em <a routerLink="/servicos">Cadastro de serviços</a>.
+        </p>
         <ul>
-          @for (item of laborCatalog; track item.id) {
+          @for (item of laborCatalog(); track item.id) {
             <li>
               <div>
                 <strong>{{ item.name }}</strong>
@@ -177,13 +180,18 @@
                 Adicionar
               </button>
             </li>
+          } @empty {
+            <li class="hint">Nenhum serviço ativo. Cadastre em Serviços.</li>
           }
         </ul>
       </div>
       <div>
-        <h2>Catálogo — produtos</h2>
+        <h2>Produtos cadastrados</h2>
+        <p class="hint">
+          Gerencie em <a routerLink="/produtos">Cadastro de produtos</a>.
+        </p>
         <ul>
-          @for (item of productCatalog; track item.id) {
+          @for (item of productCatalog(); track item.id) {
             <li>
               <div>
                 <strong>{{ item.name }}</strong>
@@ -193,6 +201,8 @@
                 Adicionar
               </button>
             </li>
+          } @empty {
+            <li class="hint">Nenhum produto ativo. Cadastre em Produtos.</li>
           }
         </ul>
       </div>

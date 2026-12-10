@@ -10,6 +10,15 @@ export type Unit =
   | 'saco'
   | 'lata';
 
+/** Ciclo do orçamento até virar pedido / ordem de compra. */
+export type BudgetStatus =
+  | 'draft'
+  | 'saved'
+  | 'sent'
+  | 'accepted'
+  | 'order'
+  | 'purchase_order';
+
 export interface CatalogItem {
   id: string;
   kind: LineKind;
@@ -17,11 +26,13 @@ export interface CatalogItem {
   description: string;
   unit: Unit;
   unitPrice: number;
+  active: boolean;
 }
 
 export interface BudgetLine {
   id: string;
   kind: LineKind;
+  catalogItemId?: string;
   description: string;
   unit: Unit;
   quantity: number;
@@ -35,8 +46,12 @@ export interface Budget {
   clientPhone: string;
   clientAddress: string;
   notes: string;
+  status: BudgetStatus;
   createdAt: string;
   updatedAt: string;
+  sentAt?: string;
+  acceptedAt?: string;
+  convertedAt?: string;
   lines: BudgetLine[];
 }
 
@@ -44,4 +59,19 @@ export interface BudgetTotals {
   labor: number;
   products: number;
   grand: number;
+}
+
+export interface ReportSummary {
+  budgetCount: number;
+  openCount: number;
+  sentCount: number;
+  acceptedCount: number;
+  convertedCount: number;
+  productCount: number;
+  serviceCount: number;
+  openValue: number;
+  sentValue: number;
+  convertedValue: number;
+  laborValue: number;
+  productValue: number;
 }

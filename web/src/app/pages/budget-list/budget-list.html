@@ -4,7 +4,8 @@
       <p class="eyebrow">Orçamentos</p>
       <h1>Seus orçamentos</h1>
       <p class="lede">
-        Monte propostas de mão de obra e produtos — do pedreiro à lista de materiais.
+        Salve para visualizar, enviar, alterar, excluir e imprimir — até virar pedido ou ordem de
+        compra.
       </p>
     </div>
     <button type="button" class="btn primary" (click)="create()">Novo orçamento</button>
@@ -13,7 +14,7 @@
   @if (budgets().length === 0) {
     <div class="empty">
       <h2>Nenhum orçamento ainda</h2>
-      <p>Comece com um modelo vazio e adicione diárias, m² ou materiais do catálogo.</p>
+      <p>Cadastre produtos e serviços no menu e monte a proposta aqui.</p>
       <button type="button" class="btn primary" (click)="create()">Criar o primeiro</button>
     </div>
   } @else {
@@ -21,24 +22,32 @@
       <li class="budget-table__head" aria-hidden="true">
         <span>Título</span>
         <span>Cliente</span>
+        <span>Status</span>
         <span>Atualizado</span>
         <span>Total</span>
         <span></span>
       </li>
       @for (budget of budgets(); track budget.id) {
         <li class="budget-table__row">
-          <a [routerLink]="['/orcamentos', budget.id, 'editar']" class="title-link">
+          <a [routerLink]="['/orcamentos', budget.id]" class="title-link">
             {{ budget.title }}
           </a>
           <span>{{ budget.clientName || '—' }}</span>
+          <span class="status">{{ statusLabel[budget.status] }}</span>
           <span>{{ budget.updatedAt | date: 'dd/MM/yyyy HH:mm' }}</span>
           <strong>{{ budget.totals.grand | brlCurrency }}</strong>
           <span class="actions">
-            <a [routerLink]="['/orcamentos', budget.id, 'editar']">Editar</a>
             <a [routerLink]="['/orcamentos', budget.id]">Ver</a>
-            <button type="button" class="link danger" (click)="remove(budget.id, budget.title)">
-              Excluir
-            </button>
+            @if (budget.mutable) {
+              <a [routerLink]="['/orcamentos', budget.id, 'editar']">Editar</a>
+              <button
+                type="button"
+                class="link danger"
+                (click)="remove(budget.id, budget.title)"
+              >
+                Excluir
+              </button>
+            }
           </span>
         </li>
       }

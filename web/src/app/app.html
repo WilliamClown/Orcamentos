@@ -1,14 +1,17 @@
 <div class="shell">
   <header class="topbar">
-    <a routerLink="/" class="brand">
+    <a routerLink="/orcamentos" class="brand">
       <span class="brand-mark" aria-hidden="true">Ø</span>
       <span>
         <strong>Orçamento</strong>
         <small>Mão de obra e produtos</small>
       </span>
     </a>
-    <nav>
-      <a routerLink="/">Lista</a>
+    <nav class="menu" aria-label="Principal">
+      <a routerLink="/orcamentos" routerLinkActive="active">Orçamentos</a>
+      <a routerLink="/produtos" routerLinkActive="active">Produtos</a>
+      <a routerLink="/servicos" routerLinkActive="active">Serviços</a>
+      <a routerLink="/relatorios" routerLinkActive="active">Relatórios</a>
     </nav>
   </header>
 

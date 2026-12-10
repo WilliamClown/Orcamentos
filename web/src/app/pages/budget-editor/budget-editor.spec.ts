@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { BudgetService } from '../../core/budget';
+import { CatalogStore } from '../../core/catalog-store';
 import { BudgetEditor } from './budget-editor';
 
 describe('BudgetEditor', () => {
@@ -26,6 +27,7 @@ describe('BudgetEditor', () => {
       providers: [
         provideRouter([]),
         { provide: BudgetService, useValue: service },
+        CatalogStore,
         {
           provide: ActivatedRoute,
           useValue: {
@@ -51,6 +53,7 @@ describe('BudgetEditor', () => {
       providers: [
         provideRouter([]),
         BudgetService,
+        CatalogStore,
         { provide: Router, useValue: { navigate } },
         {
           provide: ActivatedRoute,

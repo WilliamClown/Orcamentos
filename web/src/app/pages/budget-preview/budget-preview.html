@@ -2,20 +2,41 @@
   <section class="page">
     <header class="page-head no-print">
       <div>
-        <p class="eyebrow">Pré-visualização</p>
+        <p class="eyebrow">{{ statusLabel[current.status] }}</p>
         <h1>{{ current.title }}</h1>
       </div>
       <div class="head-actions">
-        <a class="btn ghost" [routerLink]="['/orcamentos', current.id, 'editar']">Editar</a>
+        <a class="btn ghost" routerLink="/orcamentos">Lista</a>
+        @if (mutable()) {
+          <a class="btn ghost" [routerLink]="['/orcamentos', current.id, 'editar']">Alterar</a>
+          <button type="button" class="btn ghost" (click)="remove()">Excluir</button>
+        }
+        @if (canSend()) {
+          <button type="button" class="btn ghost" (click)="send()">Enviar</button>
+        }
+        @if (canAccept()) {
+          <button type="button" class="btn ghost" (click)="accept()">Aceitar</button>
+        }
+        @if (canConvert()) {
+          <button type="button" class="btn ghost" (click)="convert('order')">Virar pedido</button>
+          <button type="button" class="btn ghost" (click)="convert('purchase_order')">
+            Virar OC
+          </button>
+        }
         <button type="button" class="btn primary" (click)="print()">Imprimir / PDF</button>
       </div>
     </header>
+
+    @if (message()) {
+      <p class="flash no-print">{{ message() }}</p>
+    }
 
     <article class="sheet">
       <header class="sheet-head">
         <div>
           <p class="brand">Orçamento</p>
           <h2>{{ current.title }}</h2>
+          <p class="meta">Status: {{ statusLabel[current.status] }}</p>
         </div>
         <p class="meta">Atualizado em {{ current.updatedAt | date: 'dd/MM/yyyy' }}</p>
       </header>
@@ -33,7 +54,7 @@
 
       @if (laborLines().length) {
         <section>
-          <h3>Mão de obra</h3>
+          <h3>Serviços / mão de obra</h3>
           <table>
             <thead>
               <tr>

@@ -14,10 +14,12 @@ npm start
 
 Abre em `http://127.0.0.1:3847`.
 
-- Lista de orçamentos
-- Edição com catálogo (mão de obra + produtos)
-- Pré-visualização / impressão PDF
-- Dados salvos no navegador (localStorage)
+- Menu: Orçamentos, Produtos, Serviços, Relatórios
+- Cadastro separado de produtos e de serviços
+- Orçamentos com salvar / ver / enviar / alterar / excluir / imprimir
+- Após aceitar: converter em pedido ou ordem de compra (trava edição)
+- Relatórios de volume e valores
+- Dados no navegador (`localStorage`)
 
 ```bash
 cd web && npm test -- --watch=false

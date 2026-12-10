@@ -53,11 +53,16 @@
 .budget-table__head,
 .budget-table__row {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 0.9fr 0.8fr auto;
+  grid-template-columns: 1.3fr 0.9fr 0.7fr 0.9fr 0.7fr auto;
   gap: 1rem;
   align-items: center;
   padding: 1rem 0.25rem;
   border-bottom: 1px solid var(--line);
+}
+
+.status {
+  font-weight: 600;
+  color: var(--accent-ink);
 }
 
 .budget-table__head {

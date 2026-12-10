@@ -1,0 +1,61 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Relatórios</p>
+      <h1>Visão geral</h1>
+      <p class="lede">
+        Resumo dos orçamentos abertos, enviados e convertidos em pedido ou ordem de compra.
+      </p>
+    </div>
+  </header>
+
+  <div class="metrics">
+    <article>
+      <p>Orçamentos</p>
+      <strong>{{ summary().budgetCount }}</strong>
+    </article>
+    <article>
+      <p>Abertos / aceitos</p>
+      <strong>{{ summary().openCount + summary().acceptedCount }}</strong>
+    </article>
+    <article>
+      <p>Enviados</p>
+      <strong>{{ summary().sentCount }}</strong>
+    </article>
+    <article>
+      <p>Convertidos</p>
+      <strong>{{ summary().convertedCount }}</strong>
+    </article>
+    <article>
+      <p>Produtos cadastrados</p>
+      <strong>{{ summary().productCount }}</strong>
+    </article>
+    <article>
+      <p>Serviços cadastrados</p>
+      <strong>{{ summary().serviceCount }}</strong>
+    </article>
+  </div>
+
+  <div class="money">
+    <article>
+      <h2>Valores em aberto</h2>
+      <p>{{ summary().openValue | brlCurrency }}</p>
+    </article>
+    <article>
+      <h2>Valores enviados</h2>
+      <p>{{ summary().sentValue | brlCurrency }}</p>
+    </article>
+    <article>
+      <h2>Valores convertidos</h2>
+      <p>{{ summary().convertedValue | brlCurrency }}</p>
+    </article>
+    <article>
+      <h2>Mão de obra (todos)</h2>
+      <p>{{ summary().laborValue | brlCurrency }}</p>
+    </article>
+    <article>
+      <h2>Produtos (todos)</h2>
+      <p>{{ summary().productValue | brlCurrency }}</p>
+    </article>
+  </div>
+</section>

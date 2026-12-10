@@ -2,10 +2,17 @@ import { Routes } from '@angular/router';
 import { BudgetEditor } from './pages/budget-editor/budget-editor';
 import { BudgetList } from './pages/budget-list/budget-list';
 import { BudgetPreview } from './pages/budget-preview/budget-preview';
+import { ProductList } from './pages/product-list/product-list';
+import { Reports } from './pages/reports/reports';
+import { ServiceList } from './pages/service-list/service-list';
 
 export const routes: Routes = [
-  { path: '', component: BudgetList },
+  { path: '', pathMatch: 'full', redirectTo: 'orcamentos' },
+  { path: 'orcamentos', component: BudgetList },
   { path: 'orcamentos/:id/editar', component: BudgetEditor },
   { path: 'orcamentos/:id', component: BudgetPreview },
-  { path: '**', redirectTo: '' },
+  { path: 'produtos', component: ProductList },
+  { path: 'servicos', component: ServiceList },
+  { path: 'relatorios', component: Reports },
+  { path: '**', redirectTo: 'orcamentos' },
 ];

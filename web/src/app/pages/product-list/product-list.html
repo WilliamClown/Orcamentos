@@ -1,0 +1,91 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Cadastros</p>
+      <h1>Produtos</h1>
+      <p class="lede">Cadastro separado dos materiais usados nos orçamentos.</p>
+    </div>
+    <button type="button" class="btn ghost" (click)="startCreate()">Novo produto</button>
+  </header>
+
+  <div class="layout">
+    <form class="panel" (ngSubmit)="save()">
+      <h2>{{ editingId() ? 'Editar produto' : 'Novo produto' }}</h2>
+      <label>
+        Nome
+        <input
+          [ngModel]="draft().name"
+          (ngModelChange)="patch('name', $event)"
+          name="name"
+          required
+        />
+      </label>
+      <label>
+        Descrição
+        <input
+          [ngModel]="draft().description"
+          (ngModelChange)="patch('description', $event)"
+          name="description"
+        />
+      </label>
+      <div class="grid-2">
+        <label>
+          Unidade
+          <select
+            [ngModel]="draft().unit"
+            (ngModelChange)="setUnit($event)"
+            name="unit"
+          >
+            @for (unit of units; track unit) {
+              <option [value]="unit">{{ unit }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Preço unitário
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            [ngModel]="draft().unitPrice"
+            (ngModelChange)="patch('unitPrice', +$event)"
+            name="unitPrice"
+          />
+        </label>
+      </div>
+      <label class="check">
+        <input
+          type="checkbox"
+          [ngModel]="draft().active"
+          (ngModelChange)="patch('active', $event)"
+          name="active"
+        />
+        Ativo no catálogo do orçamento
+      </label>
+      <button type="submit" class="btn primary">Salvar produto</button>
+    </form>
+
+    <ul class="panel list" role="list">
+      @for (item of products(); track item.id) {
+        <li>
+          <div>
+            <strong>{{ item.name }}</strong>
+            <p>
+              {{ item.description || 'Sem descrição' }} ·
+              {{ item.unitPrice | brlCurrency }}/{{ item.unit }}
+              @if (!item.active) {
+                <span class="badge">Inativo</span>
+              }
+            </p>
+          </div>
+          <span class="actions">
+            <button type="button" class="link" (click)="startEdit(item)">Editar</button>
+            <button type="button" class="link danger" (click)="remove(item)">Excluir</button>
+          </span>
+        </li>
+      } @empty {
+        <li class="empty">Nenhum produto cadastrado.</li>
+      }
+    </ul>
+  </div>
+</section>

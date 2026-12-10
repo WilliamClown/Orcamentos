@@ -19,7 +19,17 @@
 
 .head-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
+  justify-content: end;
+}
+
+.flash {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, var(--accent) 35%, white);
+  color: var(--ink);
 }
 
 .sheet {

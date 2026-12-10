@@ -1,0 +1,59 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-head h1 {
+  margin: 0.35rem 0 0;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.lede {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.metrics,
+.money {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metrics article,
+.money article {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: color-mix(in oklab, white 84%, var(--panel));
+}
+
+.metrics p,
+.money h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.metrics strong,
+.money p {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: var(--display);
+  font-size: 1.8rem;
+}
+
+.money h2 {
+  font-family: var(--body);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .metrics,
+  .money {
+    grid-template-columns: 1fr;
+  }
+}

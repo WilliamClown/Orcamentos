@@ -27,6 +27,7 @@ describe('BudgetPreview', () => {
           description: '',
           unit: 'dia',
           unitPrice: 280,
+          active: true,
         },
         2,
       ),
@@ -48,11 +49,12 @@ describe('BudgetPreview', () => {
     }).compileComponents();
   });
 
-  it('renders labor totals on the printable sheet', () => {
+  it('renders actions for a mutable saved budget', () => {
     const fixture = TestBed.createComponent(BudgetPreview);
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Muro');
-    expect(fixture.nativeElement.textContent).toContain('Mão de obra');
+    expect(fixture.nativeElement.textContent).toContain('Enviar');
+    expect(fixture.nativeElement.textContent).toContain('Imprimir');
     expect(fixture.nativeElement.textContent).toMatch(/R\$\s?560,00/);
   });
 });
