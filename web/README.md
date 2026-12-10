@@ -1,6 +1,6 @@
 # Orçamento (Angular)
 
-Gera orçamentos de **mão de obra** e **produtos**.
+Generate **labor** and **product** quotes.
 
 ```bash
 npm install
@@ -9,11 +9,13 @@ npm test -- --watch=false
 npm run build
 ```
 
-## Fluxo
+## Flow
 
-1. Criar orçamento
-2. Preencher cliente
-3. Adicionar itens do catálogo ou em branco (labor / product)
-4. Salvar e visualizar / imprimir
+1. Register products and services
+2. Create a budget and add catalog lines
+3. Save → view / send / edit / delete / print
+4. After acceptance → convert to order or purchase order
 
-Dados ficam no `localStorage` do navegador nesta fatia.
+Data stays in browser `localStorage` in this slice.
+
+See the root [README](../README.md) for screenshots and project overview.
