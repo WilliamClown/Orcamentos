@@ -10,3 +10,4 @@ Cada arquivo: contexto, decisão, consequências.
 | --- | --- |
 | `0001-equipe-e-qualidade.md` | Equipe de personas e regras de teste/revisão |
 | `0002-angular-app-orcamentos.md` | App Angular: mão de obra + produtos |
+| `0003-angular-dist-na-raiz.md` | `index.html` na raiz de `dist/` para publish |
