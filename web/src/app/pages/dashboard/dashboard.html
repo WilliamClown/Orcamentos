@@ -1,0 +1,124 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Início</p>
+      <h1>Dashboard</h1>
+      <p class="lede">
+        Visão geral do pipeline, calendário de orçamentos e radar de construção e inovação.
+      </p>
+    </div>
+    <a class="btn primary" routerLink="/orcamentos">Ir para orçamentos</a>
+  </header>
+
+  <div class="kpis">
+    <article>
+      <p>Orçamentos</p>
+      <strong>{{ summary().budgetCount }}</strong>
+    </article>
+    <article>
+      <p>Em aberto / aceitos</p>
+      <strong>{{ summary().openCount + summary().acceptedCount }}</strong>
+    </article>
+    <article>
+      <p>Enviados</p>
+      <strong>{{ summary().sentCount }}</strong>
+    </article>
+    <article>
+      <p>Valor convertido</p>
+      <strong>{{ summary().convertedValue | brlCurrency }}</strong>
+    </article>
+  </div>
+
+  <div class="grid">
+    <section class="panel calendar">
+      <div class="panel-head">
+        <h2>Calendário</h2>
+        <div class="month-nav">
+          <button type="button" class="btn ghost" (click)="previousMonth()" aria-label="Mês anterior">
+            ‹
+          </button>
+          <span>{{ monthLabel() }}</span>
+          <button type="button" class="btn ghost" (click)="nextMonth()" aria-label="Próximo mês">
+            ›
+          </button>
+        </div>
+      </div>
+
+      <div class="weekdays">
+        @for (day of weekdays; track day) {
+          <span>{{ day }}</span>
+        }
+      </div>
+      <div class="days">
+        @for (day of days(); track day.date) {
+          <button
+            type="button"
+            class="day"
+            [class.muted]="!day.inCurrentMonth"
+            [class.today]="day.isToday"
+            [class.selected]="day.date === selectedDate()"
+            [class.has-events]="day.events.length > 0"
+            (click)="selectDay(day.date)"
+          >
+            <span>{{ dayNumber(day.date) }}</span>
+            @if (day.events.length) {
+              <i></i>
+            }
+          </button>
+        }
+      </div>
+
+      <div class="day-events">
+        <h3>Eventos em {{ selectedDate() | date: 'dd/MM/yyyy' }}</h3>
+        @if (selectedEvents().length === 0) {
+          <p class="hint">Nenhum evento neste dia.</p>
+        } @else {
+          <ul>
+            @for (event of selectedEvents(); track event.id) {
+              <li>
+                <a [routerLink]="['/orcamentos', event.budgetId]">{{ event.title }}</a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Assistente local</h2>
+          <span class="tag">sem API externa</span>
+        </div>
+        <ul class="insights">
+          @for (item of insights(); track item.id) {
+            <li>
+              <strong>{{ item.title }}</strong>
+              <p>{{ item.detail }}</p>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Radar construção & inovação</h2>
+          <span class="tag sample">dados de amostra</span>
+        </div>
+        <ul class="news">
+          @for (item of news(); track item.id) {
+            <li>
+              <p class="meta">
+                <span class="cat">{{ item.category === 'construcao' ? 'Construção' : 'Inovação' }}</span>
+                · {{ item.publishedAt | date: 'dd/MM/yyyy' }}
+              </p>
+              <strong>{{ item.title }}</strong>
+              <p>{{ item.summary }}</p>
+              <small>{{ item.source }}</small>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>

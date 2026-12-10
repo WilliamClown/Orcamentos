@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,560;6..72,700&display=swap');
-
 :root {
   --ink: #12212b;
   --muted: #4d6270;
@@ -7,8 +5,9 @@
   --panel: #e7eef2;
   --accent: #c8f542;
   --accent-ink: #2f4d0f;
-  --display: 'Newsreader', Georgia, serif;
-  --body: 'Figtree', system-ui, sans-serif;
+  /* Fontes locais — evita chamada a Google Fonts (privacidade). */
+  --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --body: 'Avenir Next', 'Segoe UI', Candara, system-ui, sans-serif;
   color-scheme: light;
 }
 

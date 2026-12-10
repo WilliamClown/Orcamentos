@@ -12,3 +12,4 @@ Cada arquivo: contexto, decisão, consequências.
 | `0002-angular-app-orcamentos.md` | App Angular: mão de obra + produtos |
 | `0003-angular-dist-na-raiz.md` | `index.html` na raiz de `dist/` para publish |
 | `0004-cadastros-menu-ciclo-orcamento.md` | Produtos/serviços, menu, status e relatórios |
+| `0005-sidebar-dashboard-radar.md` | Sidebar, dashboard, calendário e radar |
